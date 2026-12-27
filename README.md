@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/repo-logo.svg" alt="ai-bird logo" width="100%">
+</p>
+
 
 # Flappy Bird Qt
 
