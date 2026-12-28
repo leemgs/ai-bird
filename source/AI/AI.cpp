@@ -19,6 +19,7 @@ SOFTWARE.
 */
 
 #include "AI.h"
+#include "TrainingBatch.h"
 
 #ifndef AI_DISABLED
 
@@ -75,6 +76,7 @@ AI::AI(class Game *parent_game, int aiNeuronCount, int aiBatchSize, int aiEpochs
 
     birdSpeed = new QTimer();
     birdSpeed->setInterval(10);
+    birdSpeedY = 0.0f;
     birdOldY = game->scene->bird->y();
     QObject::connect(birdSpeed, &QTimer::timeout, [this]() {
         // Calculate instant speed of the bird
@@ -212,7 +214,7 @@ void AI::epochUpdate()
 
     curEpoch++;
 
-    if (curEpoch % 10)
+    if (curEpoch % 10 && curEpoch != epochs)
     {
         epochReset = false;
         return;
@@ -241,15 +243,18 @@ void AI::epochUpdate()
 void AI::train()
 {
     curEpoch = 0;
-    aiInfo->setPlainText("***Training has been started!***");
-    int fixedBatchSize;
-    if(updateCount <= batchSize)
-        fixedBatchSize = updateCount;
-    else
-        fixedBatchSize = batchSize;
+    const int fixedBatchSize = trainingBatchSize(input.size(), output.size(), batchSize, epochs);
+    if(fixedBatchSize == 0)
+    {
+        trainingFinished = true;
+        aiInfo->setPlainText("***Training skipped: no samples or invalid training configuration.***");
+        return;
+    }
 
+    aiInfo->setPlainText("***Training has been started!***");
     trainingFinished = false;
     network.fit<tiny_dnn::cross_entropy>(optimization, input, output, fixedBatchSize, epochs, []() {}, [this]() {epochUpdate();});
+    trainingFinished = true;
 }
 
 float AI::normalize(float x, float limit)

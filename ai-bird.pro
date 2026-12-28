@@ -46,6 +46,7 @@ HEADERS += \
     source/View/View.h \
     source/StrobeDialog/StrobeDialog.h \
     source/AI/AI.h \
+    source/AI/TrainingBatch.h \
     source/vector.h
 
 RESOURCES += \

@@ -89,8 +89,11 @@ python3 -m unittest discover -s tests
 ```
 
 This checks that every image/sound referenced in `source/common.h` is listed
-in `assets/Resource.qrc` and that every listed file exists. There are no C++
-unit tests.
+in `assets/Resource.qrc` and that every listed file exists. An additional Qt-independent C++14
+regression checks training batch selection (including empty or mismatched
+data and invalid settings). Empty rounds skip training instead of submitting
+a zero-sized batch to tiny-dnn. A C++ compiler is needed for this check;
+full Qt game execution is not covered.
 
 ## License
 Although *Flappy Bird Qt* and *StrobeAPI* are licensed in **MIT license**, assets of the game (graphics and sound effects) are proprietary work and they are used under non-commercial manners. If the author of those works does not permit usage, they will be taken down as soon as possible.
